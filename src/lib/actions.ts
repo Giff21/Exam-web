@@ -5,6 +5,14 @@ import { annonce } from "@/db/schema";
 import { desc, eq } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 
+export interface SerializedTask {
+  id: number;
+  title: string;
+  description: string;
+  price: string;
+  createdAt: string;
+}
+
 export async function getIt() {
   return await db.select().from(annonce).orderBy(desc(annonce.createdAt));
 }
@@ -14,14 +22,17 @@ export async function getItID(id: number) {
 }
 
 export async function create(formData: FormData) {
-  const title = formData.get("title")?.toString().trim();
-  const description = formData.get("description")?.toString().trim() || null;
+  const anntitle = formData.get("title")?.toString();
+  const anndescription = formData.get("description")?.toString();
+  const annprice = formData.get("price")?.toString();
 
-  if (!title) return;
+  if (!anntitle) return;
 
   await db.insert(annonce).values({
-    title,
-    description,
+    // probleme type qui match pas mais trouva pas la solution
+    title: anntitle,
+    description: anndescription,
+    price: annprice,
   });
 
   revalidatePath("/");

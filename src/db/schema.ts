@@ -1,6 +1,6 @@
 import { pgTable, serial, text, timestamp } from "drizzle-orm/pg-core";
 
-export const annonce = pgTable("annonces", {
+export const annonce = pgTable("annonce", {
   id: serial("id").primaryKey(),
   title: text("title").notNull(),
   description: text("description"),

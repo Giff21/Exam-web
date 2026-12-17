@@ -18,7 +18,7 @@ export default async function EditPage(
     <main className="container">
       <Navbar />
       <header className="header">
-        <h1>Vue de l'annonce</h1>
+        <h1>Vue des annonces</h1>
         <p className="subtitle"></p>
       </header>
       {items.map((item) => (

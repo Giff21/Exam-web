@@ -18,6 +18,7 @@ export async function getIt() {
 }
 
 export async function getItID(id: number) {
+  ///
   return await db.select().from(annonce).where(eq(annonce.id, id)).limit(1);
 }
 

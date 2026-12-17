@@ -1,0 +1,41 @@
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #333;
+  color: #fff;
+  padding: 1rem;
+}
+
+.navbar-left .testLeft {
+  font-size: 1.5rem;
+  font-weight: lighter;
+  color: #fff;
+  text-decoration: none;
+  align-items: left;
+}
+
+.navbar-center .navbar-links {
+  list-style-type: none;
+  display: flex;
+  margin: 1rem;
+  padding: 0;
+}
+
+.navbar-center .navbar-links li {
+  margin-right: 1rem;
+  margin-left: 1rem;
+}
+
+.navbar-center .navbar-links a {
+  color: #fff;
+  text-decoration: none;
+}
+
+.navbar-right .testRight {
+  font-size: 1.5rem;
+  font-weight: lighter;
+  color: #fff;
+  text-decoration: none;
+  align-items: left;
+}

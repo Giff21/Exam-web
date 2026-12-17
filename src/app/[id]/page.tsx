@@ -5,14 +5,13 @@ const EditForm = async ({ params }: { params: { id: string } }) => {
   const id = Number(params.id);
 };
 
-export default async function EditPage(
-  {}: { params: { id: string } },
-  id: number,
-) {
+export default async function EditPage({
+  params,
+}: {
+  params: Promise<{ id: number }>;
+}) {
+  const { id } = await params;
   const items = await getItID(id);
-  const titre = items[0]?.title || "";
-  const description = items[0]?.description || "";
-  const price = items[0]?.price || "";
 
   return (
     <main className="container">

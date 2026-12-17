@@ -1,5 +1,5 @@
 import React from "react";
-import "./Navbar.css";
+//import "@app/components/Navbar/Navbar.css";
 
 const Navbar: React.FC = () => {
   return (
@@ -13,15 +13,10 @@ const Navbar: React.FC = () => {
           <li>
             <link href="/">Home</link>
           </li>
-          {/* <li>
-            <a href="/CV">CV</a>
-          </li> */}
         </ul>
       </div>
 
-      <div className="navbar-right">
-        <a href="/login">Login</a>
-      </div>
+      <div className="navbar-right"></div>
     </nav>
   );
 };

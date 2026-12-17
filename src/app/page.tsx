@@ -1,9 +1,9 @@
-import { createItem, deleteItem, getItems } from "@/lib/actions";
+import { create, deleteIt, getIt } from "@/lib/actions";
 
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
-  const allItems = await getItems();
+  const allItems = await getIt();
 
   return (
     <main className="container">
@@ -11,27 +11,6 @@ export default async function HomePage() {
         <h1>Annonces</h1>
         <p className="subtitle"></p>
       </header>
-
-      <section className="card" style={{ marginBottom: "1.5rem" }}>
-        <form className="form" action={create}>
-          <input
-            className="input"
-            type="text"
-            name="title"
-            placeholder="Titre..."
-            required
-          />
-          <input
-            className="input"
-            type="text"
-            name="description"
-            placeholder="Description..."
-          />
-          <button className="btn btn-primary" type="submit">
-            Ajouter
-          </button>
-        </form>
-      </section>
 
       {allItems.length > 0 ? (
         <ul className="book-list">
@@ -58,7 +37,7 @@ export default async function HomePage() {
                     }).format(item.createdAt)}
                   </p>
                 </div>
-                <form action={deleteItem}>
+                <form action={deleteIt}>
                   <input type="hidden" name="id" value={item.id} />
                   <button className="btn btn-danger" type="submit">
                     Supprimer

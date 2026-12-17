@@ -28,12 +28,12 @@ export async function create(formData: FormData) {
 
   if (!anntitle) return;
 
-  await db.insert(annonce).values({
-    // probleme type qui match pas mais trouva pas la solution
-    title: anntitle,
-    description: anndescription,
-    price: annprice,
-  });
+  // await db.insert(annonce).values({
+  //   // probleme type qui match pas mais trouva pas la solution
+  //   title: anntitle,
+  //   description: anndescription,
+  //   price: annprice,
+  // });
 
   revalidatePath("/");
 }

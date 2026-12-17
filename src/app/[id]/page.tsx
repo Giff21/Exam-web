@@ -3,15 +3,13 @@ import Navbar from "../components/Navbar/Navbar";
 
 const EditForm = async ({ params }: { params: { id: string } }) => {
   const id = Number(params.id);
-  const items = await getItID(id);
 };
 
 export default async function EditPage(
-  {}: {
-    params: { id: string };
-  },
-  items: any,
+  {}: { params: { id: string } },
+  id: number,
 ) {
+  const items = await getItID(id);
   const titre = items[0]?.title || "";
   const description = items[0]?.description || "";
   const price = items[0]?.price || "";
@@ -23,7 +21,7 @@ export default async function EditPage(
         <h1>Vue de l'annonce</h1>
         <p className="subtitle"></p>
       </header>
-      {items.map((item: any) => (
+      {items.map((item) => (
         <li className="book-card" key={item.id}>
           <article
             style={{

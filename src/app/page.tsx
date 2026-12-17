@@ -1,4 +1,4 @@
-import { create, deleteIt, getIt } from "@/lib/actions";
+import { deleteIt, getIt } from "@/lib/actions";
 
 export const dynamic = "force-dynamic";
 
